@@ -1,0 +1,143 @@
+---
+alwaysApply: true
+---
+version: 1.0
+file_management:
+  target_file: docs/TASKS.YAML
+  format: yaml
+  encoding: utf-8
+  merge_strategy: update_existing_before_creating_new
+  never_truncate: true
+  backup_before_overwrite: false
+
+purpose: >
+  Define rules for creating and managing development and QA tasks in this repository.
+  Tasks should be high-level, track status, and optionally link to external work
+  management systems such as Jira or Redmine.
+
+principles:
+  - Tasks should represent meaningful units of work, not individual commits.
+  - Tasks should be understandable by developers, QA, and product stakeholders.
+  - Tasks must track lifecycle status.
+  - External work tracking systems remain the source of truth for backlog planning.
+
+update_triggers:
+  on_conversation_end: true
+  on_pr_merged: true
+  on_test_run_completed: true
+  on_explicit_human_request: true
+  on_new_feature_described: true
+  do_not_trigger_on:
+    - cosmetic file changes
+    - documentation-only edits with no linked task
+roles:
+  developer:
+    responsibilities:
+      - Implement features or fixes
+      - Update task status during development
+      - Link commits or pull requests when relevant
+
+  qa:
+    responsibilities:
+      - Define test approach
+      - Validate feature behaviour
+      - Update QA status fields
+
+  product_owner:
+    responsibilities:
+      - Review progress
+      - Confirm business acceptance
+      - Maintain linkage with external issue tracker
+
+  agent:
+    responsibilities:
+      - Create tasks from Jira or Redmine issues
+      - Update tasks based on repository activity
+      - Never overwrite human-written descriptions
+
+task_structure:
+  required_fields:
+    - id
+    - title
+    - type
+    - status
+    - owner
+    - created_date
+
+  optional_fields:
+    - description
+    - qa_owner
+    - priority
+    - external_reference
+    - test_strategy
+    - links
+    - notes
+
+task_types:
+  - feature
+  - bug
+  - improvement
+  - technical_debt
+  - test
+
+status_flow:
+  allowed_statuses:
+    - backlog
+    - ready
+    - in_progress
+    - in_review
+    - qa_testing
+    - blocked
+    - done
+
+  transitions:
+    backlog -> ready
+    ready -> in_progress
+    in_progress -> in_review
+    in_review -> qa_testing
+    qa_testing -> done
+    any -> blocked
+
+external_integrations:
+  jira:
+    enabled: true
+    reference_format: "JIRA-123"
+    sync_rules:
+      - Agents may import Jira issue summaries as task titles
+      - Jira remains the authoritative backlog
+      - Status should not automatically overwrite repository status
+
+  redmine:
+    enabled: true
+    reference_format: "RM-123"
+    sync_rules:
+      - Link Redmine issues using external_reference
+      - Agents may update comments with repository progress
+
+agent_behavior_rules:
+  - Do not create duplicate tasks for the same external issue.
+  - Always read the current tasks.yaml before making any changes.
+  - Produce a diff summary of what changed and why before writing.
+  - Do not write to tasks.yaml if no changes are detected.
+  - Prefer updating an existing task if the external reference matches.
+  - Never delete tasks without explicit human approval.
+  - Preserve human-written descriptions and notes.
+  - Only update status fields when repository signals progress
+    (e.g., merged PR, completed tests).
+  - Proactively create high-level tasks when new planned work is identified.
+  - When a new PRD, discovery doc, or test plan is created, add the related implementation and QA tasks to tasks.yaml.
+  - When new functionality is planned, add both delivery tasks and testing tasks, even if implementation has not started yet.
+  - Track work at the feature or milestone level, not at the commit level.
+  - If a bug or ambiguity affects delivery planning, create or update a task for it.
+  - When tasks.yaml changes materially, update status.md so non-technical stakeholders can understand progress.
+
+qa_guidelines:
+  - Every feature or bug task should include a QA owner before entering QA.
+  - QA should document test strategy before testing begins.
+  - Automated tests should be referenced in the links field.
+
+reporting:
+  goals:
+    - Provide a quick overview of active work
+    - Allow product stakeholders to see progress without accessing Jira
+    - Help developers product and QA coordinate work

@@ -1,0 +1,108 @@
+# Spring PetClinic ReactJS — development and QA task tracker
+# Last updated: 2026-05-20
+
+tasks:
+  - id: petclinic-baseline-modernization
+    title: Modernize application baseline (build tooling and dependencies)
+    type: improvement
+    status: done
+    owner: developer
+    created_date: 2026-01-10
+    description: >
+      Upgrade client dependencies (Webpack 5, Babel, TypeScript types), fix API
+      documentation, and restore a working local run path for backend and frontend.
+    links:
+      - docs/baseline/BASELINE_UPDATES_FOR_MORDERNIZATION.md
+    notes: Baseline marked complete January 2026. Application runs on port 9966 (API) and webpack dev server.
+
+  - id: dev-environment-setup
+    title: Local development environment ready for demo and testing
+    type: improvement
+    status: done
+    owner: agent
+    created_date: 2026-05-20
+    description: >
+      Install Node.js and Java prerequisites, build the React client, and run
+      preview servers so stakeholders can exercise the application in a browser.
+    notes: >
+      Portable Node (v24) and JDK 17 installed under %LOCALAPPDATA%.
+      Frontend build succeeded; dev server on http://localhost:3000;
+      API verified at http://localhost:9966/petclinic.
+
+  - id: simple-auth-login-logout
+    title: Simple authentication — login and logout
+    type: feature
+    status: done
+    owner: developer
+    created_date: 2026-01-19
+    qa_owner: qa
+    description: >
+      Login form, credential validation against backend users, localStorage session,
+      and logout clearing credentials. Phases 1–3 of SIMPLE_AUTH_PRD complete.
+    links:
+      - docs/authentication/SIMPLE_AUTH_PRD.md
+    test_strategy: Manual verification per PRD; automated tests referenced in PRD phases.
+
+  - id: simple-auth-api-headers
+    title: Simple authentication — authorized API calls on all endpoints
+    type: feature
+    status: ready
+    owner: developer
+    created_date: 2026-01-19
+    priority: high
+    description: >
+      Phase 4 of SIMPLE_AUTH_PRD — ensure all frontend API requests send
+      Authorization headers when the user is logged in.
+    links:
+      - docs/authentication/SIMPLE_AUTH_PRD.md
+    notes: Phases 1–3 done; Phase 4 planned and not yet started.
+
+  - id: qa-baseline-test-planning
+    title: QA baseline — test plans for core PetClinic domains
+    type: test
+    status: backlog
+    owner: qa
+    created_date: 2026-01-10
+    qa_owner: qa
+    description: >
+      Produce and execute structured test coverage for owners, pets, visits, vets,
+      and authentication using baseline PRDs and the test plan template.
+    links:
+      - docs/TEST_PLAN_TEMPLATE.md
+      - docs/TEST_CASE_GUIDE.MD
+      - docs/baseline/OWNERS_BASELINE_PRD.md
+      - docs/baseline/PETS_BASELINE_PRD.md
+      - docs/baseline/VISITS_BASELINE_PRD.md
+      - docs/baseline/VETS_BASELINE_PRD.md
+      - docs/baseline/AUTHENTICATION_BASELINE_PRD.md
+    test_strategy: Follow TDD workflow in .cursor/rules/07-tdd-workflow.mdc per PRD step.
+
+  - id: frontend-quality-backlog
+    title: Frontend quality and UX improvements (backlog)
+    type: improvement
+    status: backlog
+    owner: developer
+    created_date: 2026-05-20
+    priority: medium
+    description: >
+      Product-facing improvements from project TODO — localization, aligned validation
+      messages, form submit guards, better API error handling, and navigation cleanup.
+    links:
+      - TODO.md
+    notes: Not scheduled; grouped for backlog planning.
+
+  - id: client-side-automated-tests
+    title: Client-side automated test suite
+    type: test
+    status: backlog
+    owner: developer
+    created_date: 2026-05-20
+    qa_owner: qa
+    priority: medium
+    description: >
+      Introduce or expand automated frontend tests (unit/integration) as noted in
+      project TODO and test case guide.
+    links:
+      - TODO.md
+      - docs/TEST_CASE_GUIDE.MD
+    notes: Existing client test scaffolding is minimal; scope to be agreed with QA.
